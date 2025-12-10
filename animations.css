@@ -1,0 +1,341 @@
+/* 
+ * 🎨 LEVIA ANIMATIONS - CSS PURO
+ * Substitui Framer Motion com 0KB de JS extra
+ * 
+ * Classes disponíveis:
+ * - .anim-fade-in, .anim-fade-out
+ * - .anim-slide-up, .anim-slide-down
+ * - .anim-scale-in, .anim-scale-out
+ * - .anim-bounce
+ * - .anim-pulse
+ * - .anim-shake
+ */
+
+/* ===== KEYFRAMES ===== */
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes slideUp {
+  from { 
+    opacity: 0; 
+    transform: translateY(20px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+
+@keyframes slideDown {
+  from { 
+    opacity: 0; 
+    transform: translateY(-20px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+
+@keyframes slideInRight {
+  from { 
+    opacity: 0; 
+    transform: translateX(20px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateX(0); 
+  }
+}
+
+@keyframes slideInLeft {
+  from { 
+    opacity: 0; 
+    transform: translateX(-20px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateX(0); 
+  }
+}
+
+@keyframes scaleIn {
+  from { 
+    opacity: 0; 
+    transform: scale(0.9); 
+  }
+  to { 
+    opacity: 1; 
+    transform: scale(1); 
+  }
+}
+
+@keyframes scaleOut {
+  from { 
+    opacity: 1; 
+    transform: scale(1); 
+  }
+  to { 
+    opacity: 0; 
+    transform: scale(0.9); 
+  }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 5px currentColor; }
+  50% { box-shadow: 0 0 20px currentColor; }
+}
+
+/* ===== ANIMATION CLASSES ===== */
+
+.anim-fade-in {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+.anim-fade-out {
+  animation: fadeOut 0.3s ease-out forwards;
+}
+
+.anim-slide-up {
+  animation: slideUp 0.3s ease-out forwards;
+}
+
+.anim-slide-down {
+  animation: slideDown 0.3s ease-out forwards;
+}
+
+.anim-slide-right {
+  animation: slideInRight 0.3s ease-out forwards;
+}
+
+.anim-slide-left {
+  animation: slideInLeft 0.3s ease-out forwards;
+}
+
+.anim-scale-in {
+  animation: scaleIn 0.2s ease-out forwards;
+}
+
+.anim-scale-out {
+  animation: scaleOut 0.2s ease-out forwards;
+}
+
+.anim-bounce {
+  animation: bounce 0.5s ease-in-out;
+}
+
+.anim-pulse {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.anim-shake {
+  animation: shake 0.3s ease-in-out;
+}
+
+.anim-spin {
+  animation: spin 1s linear infinite;
+}
+
+.anim-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.anim-glow {
+  animation: glow 2s ease-in-out infinite;
+}
+
+/* ===== DELAYS ===== */
+
+.anim-delay-100 { animation-delay: 100ms; }
+.anim-delay-200 { animation-delay: 200ms; }
+.anim-delay-300 { animation-delay: 300ms; }
+.anim-delay-400 { animation-delay: 400ms; }
+.anim-delay-500 { animation-delay: 500ms; }
+
+/* ===== STAGGER (para listas) ===== */
+
+.anim-stagger > *:nth-child(1) { animation-delay: 0ms; }
+.anim-stagger > *:nth-child(2) { animation-delay: 50ms; }
+.anim-stagger > *:nth-child(3) { animation-delay: 100ms; }
+.anim-stagger > *:nth-child(4) { animation-delay: 150ms; }
+.anim-stagger > *:nth-child(5) { animation-delay: 200ms; }
+.anim-stagger > *:nth-child(6) { animation-delay: 250ms; }
+.anim-stagger > *:nth-child(7) { animation-delay: 300ms; }
+.anim-stagger > *:nth-child(8) { animation-delay: 350ms; }
+.anim-stagger > *:nth-child(9) { animation-delay: 400ms; }
+.anim-stagger > *:nth-child(10) { animation-delay: 450ms; }
+
+/* ===== MODAL ANIMATIONS ===== */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  transition: opacity 0.2s ease-out;
+  z-index: 50;
+}
+
+.modal-backdrop.show {
+  opacity: 1;
+}
+
+.modal-content {
+  opacity: 0;
+  transform: scale(0.95) translateY(10px);
+  transition: all 0.2s ease-out;
+}
+
+.modal-content.show {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+/* ===== TRANSITIONS UTILITIES ===== */
+
+.transition-fast {
+  transition: all 0.15s ease-out;
+}
+
+.transition-normal {
+  transition: all 0.2s ease-out;
+}
+
+.transition-slow {
+  transition: all 0.3s ease-out;
+}
+
+/* ===== HOVER EFFECTS ===== */
+
+.hover-lift {
+  transition: transform 0.2s ease-out;
+}
+
+.hover-lift:hover {
+  transform: translateY(-2px);
+}
+
+.hover-scale {
+  transition: transform 0.2s ease-out;
+}
+
+.hover-scale:hover {
+  transform: scale(1.02);
+}
+
+.hover-glow {
+  transition: box-shadow 0.2s ease-out;
+}
+
+.hover-glow:hover {
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.3);
+}
+
+/* ===== PRESS EFFECTS ===== */
+
+.press-scale:active {
+  transform: scale(0.98);
+}
+
+/* ===== INITIAL STATES (para elementos que vão animar) ===== */
+
+.will-fade {
+  opacity: 0;
+}
+
+.will-slide-up {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.will-scale {
+  opacity: 0;
+  transform: scale(0.9);
+}
+
+/* ===== QUIZ SPECIFIC ANIMATIONS ===== */
+
+@keyframes twinkle {
+  0%, 100% { 
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% { 
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+@keyframes breathe {
+  0%, 100% { 
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  50% { 
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-twinkle {
+  animation: twinkle 3s ease-in-out infinite;
+}
+
+.animate-breathe {
+  animation: breathe 4s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.2) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s linear infinite;
+}
